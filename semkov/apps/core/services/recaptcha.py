@@ -1,8 +1,7 @@
 import logging
 
-from django.conf import settings
-
 import requests
+from django.conf import settings
 from requests import RequestException
 
 

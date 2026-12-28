@@ -4,7 +4,6 @@ import logging
 from django.contrib.auth import login, logout
 from django.http import JsonResponse
 from django.utils.translation import gettext_lazy as _
-
 from wagtail.models import Page
 
 from semkov.apps.ads.models import AdsModel

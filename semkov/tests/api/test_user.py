@@ -1,10 +1,9 @@
-from django.urls import reverse
-
 import pytest
+from django.urls import reverse
 
 
 @pytest.mark.django_db
-class UserTest:
+class TestUser:
     def test_user(self, client):
         response = client.post(
             reverse("api:register"),

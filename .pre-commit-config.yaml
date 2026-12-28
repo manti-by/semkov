@@ -10,13 +10,13 @@ repos:
       - id: requirements-txt-fixer
 
   - repo: https://github.com/asottile/pyupgrade
-    rev: v3.21.2
+    rev: v3.22.0
     hooks:
       - id: pyupgrade
-        args: [--py312-plus]
+        args: [--py314-plus]
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.12
+    rev: v0.17.8
     hooks:
       - id: ruff
         args: [--fix]
@@ -29,7 +29,7 @@ repos:
       name: bandit
       entry: bandit
       language: python
-      language_version: python3.12
+      language_version: python3.14
       types: [ python ]
       args: [-c, pyproject.toml]
       additional_dependencies: ["bandit[toml]"]
@@ -41,5 +41,5 @@ repos:
       - id: curlylint
         types: [ file ]
         files: \.(html|sls)$
-        language_version: python3.12
+        language_version: python3.14
         additional_dependencies: [click<8.1]

@@ -1,14 +1,13 @@
 from unittest import mock
 
-from django.urls import reverse
-
 import pytest
+from django.urls import reverse
 
 from semkov.tests import MockedResponse
 
 
 @pytest.mark.django_db
-class ContactTest:
+class TestContact:
     @mock.patch("semkov.apps.core.services.recaptcha.requests")
     def test_contact(self, requests_mock, client):
         requests_mock.post.return_value = MockedResponse({"success": True})

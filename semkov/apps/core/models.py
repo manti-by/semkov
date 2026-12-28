@@ -10,5 +10,5 @@ class Email(models.Model):
     is_sent = models.BooleanField(blank=True, default=False)
     created = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.subject

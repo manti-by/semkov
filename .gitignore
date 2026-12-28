@@ -1,5 +1,6 @@
 #.gitignore
-.idea/
+.opencode/
+.zed/
 
 semkov/settings/local.py
 semkov/settings/prod.py
@@ -7,6 +8,7 @@ semkov/settings/prod.py
 .pytest_cache/
 .python-version
 
+static/
 media/
 data/
 
@@ -15,5 +17,7 @@ data/
 
 *.pyc
 *~
+
+.DS_Store
 
 database.sql

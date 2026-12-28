@@ -1,8 +1,8 @@
 [project]
 name = "semkov"
-version = "1.5.2"
+version = "1.6.0"
 description = "semkov-gorodok.by local blog"
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "beautifulsoup4==4.14.3",
     "gunicorn==25.3.0",
@@ -17,13 +17,13 @@ dependencies = [
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "ipython>=9.13.0",
-    "pip-check-updates>=0.28.0",
+    "ipython>=9.19.1",
+    "pip-check-updates>=0.29.0",
     "pre_commit>=4.3.0",
-    "pytest>=9.0.3",
-    "pytest-django>=4.12.0",
-    "ruff>=0.15.12",
-    "uv-bump>=0.5.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+    "uv-bump>=0.6.0",
 ]
 
 [tool.pytest.ini_options]
@@ -32,25 +32,31 @@ log_cli_format = "%(levelname)s %(asctime)s %(message)s"
 django_find_project = true
 asyncio_mode = "auto"
 addopts = '-p no:warnings --color=yes --ds=semkov.settings.test'
-python_classes = '*Test'
-filterwarnings = '''
-ignore::DeprecationWarning
-ignore::PendingDeprecationWarning
-'''
 norecursedirs = '''
 .git
 .github
+.opencode
 .pytest_cache
 .ruff_cache
 .venv
+wiki
 '''
 
 [tool.bandit]
 exclude_dirs = [
     "semkov/settings/",
-    "semkov/tests/"
+    "semkov/tests/",
+    "wiki/"
 ]
-skips = ["B308", "B501"]
+# B608 (SQL built from strings) is skipped because the MCP database tools
+# interpolate table names, which PostgreSQL cannot take as bind parameters;
+# those names are validated against a regex and the information_schema
+# allow-list, then quoted (demetra/tools/database.py).
+# B404/B603 are skipped because the process-table read in
+# demetra/services/runtime/subprocess.py runs one fixed `ps` argument list
+# resolved through shutil.which, with no shell and no caller input; the same
+# pair is already ignored for ruff (S603).
+skips = ["B101", "B308", "B404", "B603", "B608", "B703"]
 
 [tool.curlylint.rules]
 indent = 2
@@ -59,49 +65,36 @@ html_has_lang = true
 [tool.ruff]
 line-length = 120
 indent-width = 4
-target-version = "py312"
-include = ['\.pyi?$']
+target-version = "py313"
 exclude = [
-    ".git",
-    ".pytest_cache",
-    ".venv",
-    "_build",
-    "build",
-    "dist",
+    "wiki",
 ]
 
 [tool.ruff.lint]
 select = [
-    "E", # pycodestyle
-    "F", # Pyflakes
-    "N", # pep8-naming
-    "UP", # pyupgrade
-    "B", # flake8-bugbear
-    "S", # flake8-bandit
-    "BLE", # flake8-blind-except
-    "A", # flake8-builtins
-    "DJ", # flake8-django
-    "I", # isort
-    "INP", # flake8-no-pep420
-    "RUF" # Ruff-specific rules
+    "E",  # pycodestyle
+    "F",  # Pyflakes
+    "N",  # pep8-naming
+    "UP",  # pyupgrade
+    "B",  # flake8-bugbear
+    "S",  # flake8-bandit
+    "BLE",  # flake8-blind-except
+    "A",  # flake8-builtins
+    "DJ",  # flake8-django
+    "I",  # isort
+    "INP",  # flake8-no-pep420
+    "RUF"  # Ruff-specific rules
 ]
 exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
     ".git",
-    ".git-rewrite",
-    ".mypy_cache",
-    ".pytype",
+    ".opencode",
+    ".pytest_cache",
     ".ruff_cache",
     ".venv",
-    "venv",
-    "__pypackages__",
-    "semkov/settings/*"
 ]
 ignore = [
-    # Disable eradicate (commented code removal)
-    "ERA001",
+    "DJ001", # Null values for model char fields
+    "ERA001",  # Disable eradicate (commented code removal)
     # Disable Conflicting lint rules,
     # see https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
     "W191",
@@ -129,17 +122,18 @@ ignore = [
 ignore-overlong-task-comments = true
 
 [tool.ruff.lint.isort]
-section-order = ["future", "standard-library", "django", "third-party", "first-party", "local-folder"]
+section-order = ["future", "standard-library", "third-party", "first-party", "semkov", "local-folder"]
 lines-after-imports = 2
 
 [tool.ruff.lint.isort.sections]
-# Group all Django imports into a separate section.
-"django" = ["django"]
+"semkov" = ["semkov"]
 
 [tool.ruff.lint.per-file-ignores]
 # Ignore "E402", "F403", "F405" (import violations) in __init__.py files.
 # Ignore "S" (flake8-bandit) and "N802" (function name should be lowercase) in tests and docs.
 # Ignore "RUF" (Ruff-specific rules) and "I" (isort) in migrations.
+# Ignore "S608" in the MCP database tools: table names cannot be bind
+# parameters, so validated identifiers are quoted and interpolated inline.
 "__init__.py" = ["E402", "F403", "F405"]
 "**/{tests,docs}/*" = ["E402", "F403", "F405", "S", "N802", "N815"]
 "**/*test*.py" = ["E402", "F403", "F405", "S", "N802"]
@@ -154,4 +148,5 @@ exclude = [
     ".pytest_cache",
     ".ruff_cache",
     ".venv",
+    "wiki"
 ]

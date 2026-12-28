@@ -210,7 +210,7 @@ POSITION_PAGE_SLUG = os.environ.get("POSITION_PAGE_SLUG", "ispolkom")
 TRANSPORT_PAGE_SLUG = os.environ.get("TRANSPORT_PAGE_SLUG", "minsk-semkov-gorodok")
 CATEGORY_PAGE_SLUG = os.environ.get("TRANSPORT_PAGE_SLUG", "pages")
 
-DATA_DIR = Path(os.environ.get("DATA_DIR", "/mnt/data/www/semkov/data/"))
+DATA_DIR = Path(os.environ.get("DATA_DIR", BASE_DIR / "data"))
 
 POSITION_FILE_PATH = DATA_DIR / "position.json"
 ARRIVAL_FILE_PATH = DATA_DIR / "arrival.json"

@@ -8,8 +8,8 @@ from django.core.management.base import BaseCommand
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
 
-from ...models import Email
-from ...services.amon_ra import send_message
+from semkov.apps.core.models import Email
+from semkov.apps.core.services.messages import send_message
 
 
 logger = logging.getLogger(__name__)

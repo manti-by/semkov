@@ -30,19 +30,19 @@ update-data:
 	uv run manage.py update_positions
 
 upload-data:
-	scp -r /mnt/data/www/semkov/media/ amon-ra:/mnt/data/www/semkov/
-	scp -r /mnt/data/www/semkov/data/ amon-ra:/mnt/data/www/semkov/
+	scp -r ./media/ amon-ra:/mnt/data/www/semkov/
+	scp -r ./data/ amon-ra:/mnt/data/www/semkov/
 
 download-data:
-	scp -r amon-ra:/mnt/data/www/semkov/media/ /mnt/data/www/semkov/
-	scp -r amon-ra:/mnt/data/www/semkov/data/ /mnt/data/www/semkov/
+	scp -r amon-ra:/mnt/data/www/semkov/media/ .
+	scp -r amon-ra:/mnt/data/www/semkov/data/ .
 
 update:
-	uv run uv-bump
+	uu
 	uv sync --all-extras --dev
 	uv run pre-commit autoupdate
 
-pip:
+install:
 	uv sync --all-extras --dev
 
 test:
@@ -56,4 +56,7 @@ django-check:
 	uv run manage.py makemigrations --dry-run --check --verbosity=3 --settings=semkov.settings.test
 	uv run manage.py check --fail-level WARNING --settings=semkov.settings.test
 
-ci: pip check django-check test
+ci: install check django-check test
+
+run:
+	uv run manage.py runserver
