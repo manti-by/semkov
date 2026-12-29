@@ -66,9 +66,10 @@ class Command(BaseCommand):
             result = self.get_positions()
             with open(settings.POSITION_FILE_PATH, "w") as f:
                 f.write(json.dumps(result, indent=2, ensure_ascii=False))
-            Page.objects.filter(slug__in=(settings.POSITION_PAGE_SLUG, settings.CATEGORY_PAGE_SLUG)).update(
-                last_published_at=timezone.now()
-            )
+            Page.objects.filter(
+                slug__in=(settings.POSITION_PAGE_SLUG, settings.CATEGORY_PAGE_SLUG),
+                locale__language_code=settings.LANGUAGE_CODE,
+            ).update(last_published_at=timezone.now())
         except RequestException as e:
             logger.error(e)
             send_message(_("Positions update error"), str(e))

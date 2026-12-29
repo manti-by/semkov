@@ -36,7 +36,7 @@ class Command(BaseCommand):
                     from_email=settings.DEFAULT_FROM_EMAIL,
                     to=(settings.DEFAULT_TO_EMAIL,),
                 )
-                message.mixed_subtype = "related"
+                message.mixed_subtype = "related"  # ty: ignore
                 message.attach_alternative(html_content, "text/html")
                 message.attach(self.logo_data())
                 message.send()

@@ -34,9 +34,10 @@ def get_ordered(page, is_homepage):
 
 @register.inclusion_tag("tags/main_menu.html")
 def main_menu(show_index=False, is_homepage=False):
+    index = Page.objects.get(slug="index").localized
     return {
         "show_index": show_index,
-        "menu_items": get_ordered(Page.objects.get(slug="index"), is_homepage),
+        "menu_items": get_ordered(index, is_homepage),
     }
 
 

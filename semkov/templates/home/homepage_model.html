@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 
-{% load static wagtailimages_tags core_tags %}
+{% load static wagtailimages_tags core_tags i18n %}
 
 {% block content %}
   <main class="row home">
     <div class="left">
       <h1>{{ page.title }}</h1>
       {% main_menu False True %}
+      {% include "tags/language_switcher.html" %}
     </div>
     <div class="right">
       {% image page.image width-600 format-webp as page_image %}

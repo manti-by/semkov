@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.utils import translation
 
 
@@ -10,12 +11,12 @@ class LocaleMiddleware:
         if "django" in request.path:
             locale = "en"
         else:
-            locale = "ru"
+            supported = {code for code, _name in settings.LANGUAGES}
+            locale = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME, settings.LANGUAGE_CODE)
+            if locale not in supported:
+                locale = settings.LANGUAGE_CODE
 
         translation.activate(locale)
         request.LANGUAGE_CODE = translation.get_language()
 
-        response = self.get_response(request)
-        translation.deactivate()
-
-        return response
+        return self.get_response(request)
