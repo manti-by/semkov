@@ -141,9 +141,13 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "ru"
 
-LANGUAGES = [("ru", _("Russian")), ("en", _("English"))]
+LANGUAGES = [("ru", _("Russian")), ("be", _("Belarusian")), ("pl", _("Polish")), ("en", _("English"))]
 
-LOCALE_PATHS = (PROJECT_DIR / "apps" / "core" / "locale",)
+LOCALE_PATHS = (PROJECT_DIR / "locale",)
+
+WAGTAIL_I18N_ENABLED = True
+
+WAGTAIL_CONTENT_LANGUAGES = LANGUAGES
 
 TIME_ZONE = "UTC"
 
@@ -215,6 +219,8 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", BASE_DIR / "data"))
 POSITION_FILE_PATH = DATA_DIR / "position.json"
 ARRIVAL_FILE_PATH = DATA_DIR / "arrival.json"
 DEPARTURE_FILE_PATH = DATA_DIR / "departure.json"
+
+DATA_TRANSLATIONS_DIR = PROJECT_DIR / "translations"
 
 POSITIONS_URL = os.getenv("POSITIONS_URL", "https://mrik.gov.by/delenie/papernyanskij-selsovet")
 

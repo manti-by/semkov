@@ -1,0 +1,272 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Russian translation of Semkov Gorodok.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 19:31+0000\n"
+"PO-Revision-Date: 2026-12-28 22:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: semkov/api/views.py:26
+msgid "ReCaptcha token is invalid"
+msgstr "Недействительный токен ReCaptcha"
+
+#: semkov/api/views.py:34
+msgid "Submission request from Semkov app"
+msgstr "Сообщение из Семкова Городка"
+
+#: semkov/api/views.py:42
+msgid "Thanks for submission, we'll get in touch soon"
+msgstr "Спасибо за сообщение, мы скоро свяжемся с вами"
+
+#: semkov/api/views.py:50
+msgid "Please login first"
+msgstr "Пожалуйста войдите на сайт"
+
+#: semkov/api/views.py:64
+msgid "Thanks for submission, we'll post it after moderation"
+msgstr "Спасибо за ваше объявление, мы опубликуем его после модерации"
+
+#: semkov/api/views.py:72 semkov/api/views.py:97
+msgid "Already logged in"
+msgstr "Вход уже выполнен"
+
+#: semkov/api/views.py:89
+msgid "Account successfully created, please wait for activation"
+msgstr "Аккаунт успешно создан, дождитесь активации"
+
+#: semkov/api/views.py:107
+msgid "Can't find user with provided credentials"
+msgstr "Не могу найти пользователя с такими данными"
+
+#: semkov/api/views.py:113
+msgid "Successfully logged in"
+msgstr "Вход произведен успешно"
+
+#: semkov/api/views.py:118
+msgid "Successfully logged out"
+msgstr "Выход произведен успешно"
+
+#: semkov/apps/core/management/commands/send_email.py:48
+msgid "Send email error"
+msgstr "Ошибка отправки письма"
+
+#: semkov/apps/core/management/commands/update_positions.py:74
+msgid "Positions update error"
+msgstr "Ошибка обновления позиций"
+
+#: semkov/apps/core/management/commands/update_transport.py:105
+msgid "Transport update error"
+msgstr "Ошибка обновления транспорта"
+
+#: semkov/settings/base.py:144
+msgid "Belarusian"
+msgstr "Белорусский"
+
+#: semkov/settings/base.py:144
+msgid "Polish"
+msgstr "Польский"
+
+#: semkov/settings/base.py:144
+msgid "Russian"
+msgstr "Русский"
+
+#: semkov/settings/base.py:144
+msgid "English"
+msgstr "Английский"
+
+#: semkov/templates/ads/ads_form.html:6
+msgid "Add new advertisement"
+msgstr "Добавить новое объявление"
+
+#: semkov/templates/ads/ads_form.html:10
+msgid "Please login first to have ability to add advertisements"
+msgstr "Пожалуйста войдите на сайт, чтобы добавить объявление"
+
+#: semkov/templates/ads/ads_form.html:15
+msgid "Title"
+msgstr "Заголовок"
+
+#: semkov/templates/ads/ads_form.html:19
+msgid "Advertisement"
+msgstr "Объявление"
+
+#: semkov/templates/ads/ads_form.html:22
+msgid "Submit"
+msgstr "Отправить"
+
+#: semkov/templates/base.html:25 semkov/templates/base.html:34
+msgid ""
+"Semkov Gorodok - a village in Papernyansky village council, Minsk region, "
+"Belarus"
+msgstr ""
+"Семков Городок - деревня в Папернянском сельсовете Минской области, Беларусь"
+
+#: semkov/templates/base.html:32
+msgid "Semkov Gorodok"
+msgstr "Семков Городок"
+
+#: semkov/templates/emails/email.html:74
+msgid "From"
+msgstr "От"
+
+#: semkov/templates/emails/email.html:82 semkov/templates/tags/header.html:66
+msgid "Message"
+msgstr "Сообщение"
+
+#: semkov/templates/emails/email.html:88
+msgid "Created"
+msgstr "Создано"
+
+#: semkov/templates/home/category_model.html:22
+#: semkov/templates/pages/page_model.html:28
+msgid "Updated"
+msgstr "Обновлено"
+
+#: semkov/templates/home/category_model.html:28
+msgid "Read More"
+msgstr "Подробнее"
+
+#: semkov/templates/pages/page_model.html:32
+msgid "Source"
+msgstr "Источник"
+
+#: semkov/templates/search/search.html:13
+msgid "Search"
+msgstr "Поиск"
+
+#: semkov/templates/tags/document_table.html:11
+msgid "Days"
+msgstr "Дни недели"
+
+#: semkov/templates/tags/header.html:12 semkov/templates/tags/header.html:32
+msgid "Contact Us"
+msgstr "Связаться"
+
+#: semkov/templates/tags/header.html:20 semkov/templates/tags/main_menu.html:7
+msgid "Home"
+msgstr "Главная"
+
+#: semkov/templates/tags/header.html:44
+msgid "Feedback"
+msgstr "Обратная связь"
+
+#: semkov/templates/tags/header.html:53
+msgid "Name"
+msgstr "Имя"
+
+#: semkov/templates/tags/header.html:54
+msgid "Enter your name"
+msgstr "Ваше имя"
+
+#: semkov/templates/tags/header.html:58
+msgid "Contact"
+msgstr "Контакт"
+
+#: semkov/templates/tags/header.html:60
+msgid "Enter your email or phone"
+msgstr "Как с Вами связаться"
+
+#: semkov/templates/tags/header.html:62
+msgid "We'll never share your email or phone with anyone else."
+msgstr "Мы не раскрываем эту информацию третьим лицам"
+
+#: semkov/templates/tags/header.html:72
+msgid "Send"
+msgstr "Отправить"
+
+#: semkov/templates/tags/header.html:73
+msgid "Close"
+msgstr "Закрыть"
+
+#: semkov/templates/tags/language_switcher.html:7
+msgid "Language"
+msgstr "Язык"
+
+#: semkov/templates/tags/language_switcher.html:13
+msgid "Go"
+msgstr "Перейти"
+
+#: semkov/templates/tags/schedule.html:4
+msgid "Arrival"
+msgstr "Прибытие"
+
+#: semkov/templates/tags/schedule.html:5
+msgid "Departure"
+msgstr "Отправление"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Time"
+msgstr "Время"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "No."
+msgstr "№№"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Route"
+msgstr "Маршрут"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Days of the week"
+msgstr "Дни недели"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Position"
+msgstr "Должность"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Full name"
+msgstr "ФИО"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Phone"
+msgstr "Телефон"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Office hours"
+msgstr "Время приема"
+
+#: semkov/apps/core/templatetags/data_tags.py
+msgid "Issues considered"
+msgstr "Рассматриваемые вопросы"
+
+#: semkov/templates/404.html:5
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: semkov/templates/404.html:6
+msgid "Sorry, this page could not be found."
+msgstr "Извините, эта страница не найдена."
+
+#: semkov/templates/500.html:5
+msgid "Internal server error"
+msgstr "Внутренняя ошибка сервера"
+
+#: semkov/templates/500.html:6
+msgid "Sorry, there seems to be an error. Please try again soon."
+msgstr "Извините, произошла ошибка. Пожалуйста, попробуйте ещё раз позже."
+
+#: semkov/templates/search/search.html:29
+msgid "Previous"
+msgstr "Предыдущая"
+
+#: semkov/templates/search/search.html:33
+msgid "Next"
+msgstr "Следующая"
+
+#: semkov/templates/search/search.html:36
+msgid "No results found"
+msgstr "Ничего не найдено"

@@ -96,9 +96,10 @@ class Command(BaseCommand):
             self.get_schedule(self.departure_stop_ids, settings.DEPARTURE_FILE_PATH)
 
             logger.info("Updating database records")
-            updated = Page.objects.filter(slug__in=(settings.TRANSPORT_PAGE_SLUG, settings.CATEGORY_PAGE_SLUG)).update(
-                last_published_at=timezone.now()
-            )
+            updated = Page.objects.filter(
+                slug__in=(settings.TRANSPORT_PAGE_SLUG, settings.CATEGORY_PAGE_SLUG),
+                locale__language_code=settings.LANGUAGE_CODE,
+            ).update(last_published_at=timezone.now())
             logger.info(f"{updated} database records were updated")
         except RequestException as e:
             logger.error(e)

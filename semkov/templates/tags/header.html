@@ -6,9 +6,12 @@
         {% main_menu True %}
       </div>
       <div class="right">
-        <button type="button" class="open-contact-modal outline primary">
-          {% trans 'Contact Us' %}
-        </button>
+        <div class="header-actions">
+          {% include "tags/language_switcher.html" %}
+          <button type="button" class="open-contact-modal outline primary">
+            {% trans 'Contact Us' %}
+          </button>
+        </div>
       </div>
     </div>
     <div class="mobile-menu row">
@@ -24,6 +27,7 @@
         </button>
         <div id="mobile-menu" class="menu">
           {% main_menu False %}
+          {% include "tags/language_switcher.html" %}
           <button class="open-contact-modal outline primary">
             {% trans 'Contact Us' %}
           </button>

@@ -1,6 +1,7 @@
 import json
 import logging
 
+from django.conf import settings
 from django.contrib.auth import login, logout
 from django.http import JsonResponse
 from django.utils.translation import gettext_lazy as _
@@ -49,7 +50,7 @@ def ads_view(request):
     if not request.user.is_authenticated:
         return JsonResponse({"status": 403, "message": _("Please login first")}, status=200)
 
-    ads_category = Page.objects.get(slug="ads")
+    ads_category = Page.objects.get(slug="ads", locale__language_code=settings.LANGUAGE_CODE)
     ads_page = AdsModel(
         title=request.POST.get("title"),
         text=request.POST.get("text"),
